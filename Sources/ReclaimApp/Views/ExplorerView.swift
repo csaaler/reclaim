@@ -31,7 +31,7 @@ private struct ExplorerRow: View {
                 .frame(minWidth: 160, alignment: .leading)
             if node.isUnreadable {
                 Text("Unreadable without Full Disk Access")
-                    .font(.caption).foregroundStyle(.orange)
+                    .font(.caption).foregroundStyle(Palette.warning)
             }
             Spacer(minLength: 8)
             ProgressView(value: Double(node.allocatedBytes), total: Double(total))

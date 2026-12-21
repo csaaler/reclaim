@@ -22,12 +22,12 @@ struct ResultsView: View {
             if !report.logFailures.isEmpty {
                 let count = report.logFailures.count
                 Label("\(count) log \(count == 1 ? "entry" : "entries") couldn't be written", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Palette.warning)
                     .help(report.logFailures.joined(separator: "\n"))
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
                     .padding(.vertical, 8)
-                    .background(.orange.opacity(0.1))
+                    .background(Palette.warning.opacity(0.1))
                 Divider()
             }
             List(rows, id: \.index) { row in
@@ -51,7 +51,8 @@ struct ResultsView: View {
             Divider()
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Freed \(ByteText.string(report.freedBytes)) · Moved to Trash \(ByteText.string(report.trashedBytes)) (frees space after emptying Trash)")
+                    let freed = Text("Freed \(ByteText.string(report.freedBytes))").foregroundStyle(Palette.freed)
+                    Text("\(freed) · Moved to Trash \(ByteText.string(report.trashedBytes)) (frees space after emptying Trash)")
                         .font(.headline)
                         .monospacedDigit()
                     if cancelled {
@@ -76,7 +77,7 @@ struct OutcomeLabel: View {
         switch outcome {
         case .freed(let bytes):
             Label("Freed \(ByteText.string(bytes))", systemImage: "checkmark.circle")
-                .foregroundStyle(.green)
+                .foregroundStyle(Palette.freed)
         case .trashed(let bytes, let trashPath):
             Label("Moved to Trash \(ByteText.string(bytes))", systemImage: "trash")
                 .help("Frees space after emptying Trash. Now at \(trashPath)")
@@ -90,7 +91,7 @@ struct OutcomeLabel: View {
                 .help(reason)
         case .failed(let message):
             Label("Failed: \(message)", systemImage: "xmark.octagon")
-                .foregroundStyle(.red)
+                .foregroundStyle(Palette.failure)
                 .lineLimit(3)
                 .help(message)
         }

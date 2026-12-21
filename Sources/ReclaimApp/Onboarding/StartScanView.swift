@@ -28,7 +28,7 @@ struct StartScanView: View {
 
             if let errorMessage {
                 Label(errorMessage, systemImage: "exclamationmark.triangle")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(Palette.warning)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -45,7 +45,7 @@ struct StartScanView: View {
                     if let relaunchError {
                         Text("Could not reopen Reclaim: \(relaunchError)")
                             .font(.callout)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(Palette.failure)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                     HStack {
@@ -83,7 +83,7 @@ struct StartScanView: View {
         HStack(alignment: .top, spacing: 12) {
             Image(systemName: done ? "checkmark.circle.fill" : "\(number).circle")
                 .font(.title2)
-                .foregroundStyle(done ? Color.green : Color.secondary)
+                .foregroundStyle(done ? Palette.accent : Color.secondary)
                 .accessibilityLabel(done ? "Done" : "Step \(number)")
             VStack(alignment: .leading, spacing: 8) {
                 Text(title).font(.headline)

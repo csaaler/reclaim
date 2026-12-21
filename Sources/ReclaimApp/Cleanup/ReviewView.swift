@@ -18,7 +18,7 @@ struct ReviewView: View {
                         Section {
                             if let error = entry.planError {
                                 Label(error, systemImage: "exclamationmark.triangle")
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(Palette.warning)
                             } else if entry.steps.isEmpty {
                                 Text(entry.nothingToDo ?? "Nothing to do for \(entry.candidate.displayTitle).")
                                     .foregroundStyle(.secondary)
@@ -66,7 +66,7 @@ struct ReviewView: View {
                 .font(.headline)
                 .monospacedDigit()
             if let message = model.preExecutionMessage {
-                Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+                Label(message, systemImage: "exclamationmark.triangle").foregroundStyle(Palette.warning)
             }
             HStack {
                 if model.phase == .executing {
@@ -158,7 +158,7 @@ private struct BlockerRow: View {
         HStack(spacing: 8) {
             Label(message, systemImage: "hand.raised")
                 .font(.caption)
-                .foregroundStyle(.orange)
+                .foregroundStyle(Palette.warning)
             if case .appRunning(let rawName, let bundleIDs) = blocker {
                 let name = CleanupReviewModel.appDisplayName(rawName, bundleIDs: bundleIDs)
                 if bundleIDs.isEmpty {
