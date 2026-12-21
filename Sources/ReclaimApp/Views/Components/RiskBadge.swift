@@ -2,14 +2,6 @@ import SwiftUI
 import StorageCore
 
 extension RiskLevel {
-    var color: Color {
-        switch self {
-        case .cache: .green
-        case .rebuildable: .orange
-        case .userData: .red
-        }
-    }
-
     var shortTitle: String {
         switch self {
         case .cache: "Cache"

@@ -29,6 +29,7 @@ struct ReclaimApp: App {
                 diskTotalsUnavailable: coordinator.diskTotalsUnavailable,
                 fullDiskAccess: fullDiskAccess
             )
+            .tint(Palette.accent)
             .environment(\.inspectorDirectory, coordinator.inspectorDirectory)
             .task {
                 #if DEBUG

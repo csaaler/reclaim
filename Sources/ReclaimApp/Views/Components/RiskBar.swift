@@ -27,9 +27,9 @@ struct RiskBar: View {
         GeometryReader { geo in
             let full = max(scale, 1)
             HStack(spacing: 1) {
-                segment(cache, .green, full, geo.size.width)
-                segment(rebuildable, .orange, full, geo.size.width)
-                segment(userData, .red, full, geo.size.width)
+                segment(cache, RiskLevel.cache.color, full, geo.size.width)
+                segment(rebuildable, RiskLevel.rebuildable.color, full, geo.size.width)
+                segment(userData, RiskLevel.userData.color, full, geo.size.width)
             }
         }
         .frame(height: 8)

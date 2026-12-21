@@ -31,6 +31,7 @@ struct HistoryView: View {
         switch outcome {
         case .freed(let bytes):
             Label("Freed \(ByteText.string(bytes))", systemImage: "checkmark.circle")
+                .foregroundStyle(Palette.freed)
         case .trashed(let bytes, _):
             Label("Moved to Trash \(ByteText.string(bytes)) (frees space after emptying Trash)", systemImage: "trash")
                 .font(.caption)
@@ -40,7 +41,7 @@ struct HistoryView: View {
         case .skipped(let reason):
             Label("Skipped: \(reason)", systemImage: "minus.circle").foregroundStyle(.secondary)
         case .failed(let message):
-            Label("Failed: \(message)", systemImage: "xmark.octagon").foregroundStyle(.red)
+            Label("Failed: \(message)", systemImage: "xmark.octagon").foregroundStyle(Palette.failure)
         }
     }
 }

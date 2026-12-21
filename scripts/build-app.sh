@@ -11,9 +11,10 @@ BIN_DIR="$(swift build -c "$CONFIG" --show-bin-path)"
 
 APP="build/Reclaim.app"
 rm -rf "$APP"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/ReclaimApp" "$APP/Contents/MacOS/Reclaim"
 cp Sources/ReclaimApp/Resources/Info.plist "$APP/Contents/Info.plist"
+cp Sources/ReclaimApp/Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 # The version comes from the latest vX.Y.Z tag, the build number from the commit count. Without
 # git history (a source zip or a shallow clone) the placeholders in Info.plist stay.

@@ -19,7 +19,7 @@ let package = Package(
         .executableTarget(
             name: "ReclaimApp",
             dependencies: ["StorageCore", "StorageDefinitions", "StorageInspectors"],
-            exclude: ["Resources/Info.plist"]
+            exclude: ["Resources/Info.plist", "Resources/AppIcon.icns"]
         ),
         .testTarget(name: "StorageCoreTests", dependencies: ["StorageCore", "StorageTestKit"]),
         .testTarget(name: "StorageDefinitionsTests", dependencies: ["StorageDefinitions", "StorageTestKit"]),
