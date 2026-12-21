@@ -5,6 +5,7 @@ import StorageCore
 /// Colors of the app, taken from the icon: teal for the accent, the icon's yellow slice for space
 /// that comes back. Each color has a light and a dark value.
 enum Palette {
+    /// Same values as AccentColor in Assets.xcassets, which colors the sidebar selection.
     static let accent = dynamic(light: 0x16807A, dark: 0x3FC1B0)
     /// Space you get back. Used sparingly, like the lifted slice in the icon.
     static let freed = dynamic(light: 0xA86F00, dark: 0xFFD66B)

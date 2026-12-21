@@ -15,6 +15,10 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN_DIR/ReclaimApp" "$APP/Contents/MacOS/Reclaim"
 cp Sources/ReclaimApp/Resources/Info.plist "$APP/Contents/Info.plist"
 cp Sources/ReclaimApp/Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
+# The accent color lives in an asset catalog so the sidebar selection uses it too.
+xcrun actool Sources/ReclaimApp/Resources/Assets.xcassets --compile "$APP/Contents/Resources" \
+    --platform macosx --minimum-deployment-target 15.0 \
+    --output-partial-info-plist "$(mktemp -d)/assets.plist" >/dev/null
 
 # The version comes from the latest vX.Y.Z tag, the build number from the commit count. Without
 # git history (a source zip or a shallow clone) the placeholders in Info.plist stay.
